@@ -1,11 +1,16 @@
 import re
-from cgi import escape
+from html import escape as _html_escape
 from string import Template
 import textwrap
 import sublime
 import sublime_plugin
 from SublimeLinter.sublimelinter import SublimeLinter as Linter
 from SublimeLinter.lint import persist, highlight
+
+def escape(text):
+    """cgi.escape(text) without quotes, which Python 3.8 removed."""
+    return _html_escape(text, quote=False)
+
 
 DEBUG = None
 
